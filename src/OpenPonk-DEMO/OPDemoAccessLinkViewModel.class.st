@@ -14,12 +14,6 @@ Class {
 OPDemoAccessLinkViewModel class >> modelClass [ ^ OPDemoAccessLink
 ]
 
-{ #category : 'construction' }
-OPDemoAccessLinkViewModel >> attachModelFrom: sourceViewModel to: targetViewModel [
-	self model source: sourceViewModel model.
-	self model target: targetViewModel model.
-]
-
 { #category : 'accessing' }
 OPDemoAccessLinkViewModel >> icon [ ^ OPDemoEditorIcons accessLink16Icon
 ]

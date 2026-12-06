@@ -19,10 +19,65 @@ OPDemoElementShape >> labelFirst [
 	^ label
 ]
 
+{ #category : 'rendering' }
+OPDemoElementShape >> newTransactionCircleSized: aSize color: aColor offset: aPoint [
+
+	| newCircle |
+	newCircle := RSCircle new
+		             size: aSize;
+		             color: aColor;
+		             model: self;
+		             borderColor: Color black;
+		             borderWidth: 1.5;
+		             rotateByDegrees: 45;
+		             yourself.
+	self stickShape: newCircle offset: aPoint.
+	^ newCircle
+]
+
+{ #category : 'rendering' }
+OPDemoElementShape >> newTransactionDiamondSized: aSize borderColor: aColor offset: aPoint [
+
+	| newDiamond |
+	newDiamond := RSBox new
+		              size: aSize;
+		              color: Color transparent;
+		              model: self;
+		              borderColor: aColor;
+		              borderWidth: 1.5;
+		              rotateByDegrees: 45;
+		              yourself.
+	self stickShape: newDiamond offset: aPoint.
+	^ newDiamond
+]
+
+{ #category : 'rendering' }
+OPDemoElementShape >> newTransactionLabelSized: aFontSizeOrNil offset: aPoint [
+
+	| newLabel |
+	newLabel := RSLabel new
+		            color: Color black;
+		            bold;
+		            height: 11;
+		            model: self;
+		            yourself.
+	aFontSizeOrNil ifNotNil: [ :fontSize | newLabel fontSize: fontSize ].
+	self stickShape: newLabel offset: aPoint.
+	^ newLabel
+]
+
 { #category : 'interactions' }
 OPDemoElementShape >> selectableInteraction [
 
 	^ OPRSSelectable highlightBorderColorBlue
+]
+
+{ #category : 'rendering' }
+OPDemoElementShape >> stickShape: aShape offset: aPoint [
+
+	RSLocation new
+		offset: aPoint;
+		stick: aShape on: self roassalShape
 ]
 
 { #category : 'rendering' }

@@ -54,47 +54,17 @@ OPDemoFactsShape >> renderBasicShape [
 
 { #category : 'rendering' }
 OPDemoFactsShape >> renderShapeDetails [
-	|llocation slocation mslocation |
+
 	super renderShapeDetails.
 	label_second := RSLabel new
-		         color: Color black;
-		         height: 11;
-		         model: self;
-		         yourself.
-	llocation := RSLocation new.
-	llocation offset: -6@(-30).
-	llocation stick: label_second on: self roassalShape.
-	label := RSLabel new
-		         color: Color black;
-					bold;
-		         height: 11;
-		         model: self;
-		         yourself.
-	llocation := RSLocation new.
-	llocation offset: -8@0.
-	llocation stick: label on: self roassalShape.
-	square := RSBox new
-		               size: 28;
-		               color: Color transparent;
-		               model: self;
-							borderColor: Color black;
-							borderWidth: 1.5;
-							rotateByDegrees: 45;
-		               yourself.
-	slocation := RSLocation new.
-	slocation offset: -8@0.
-	slocation stick: square on: self roassalShape.
-	multipleSquare := RSCircle new
-		               size: 40;
-		               color: Color gray ;
-		               model: self;
-							borderColor: Color black;
-							borderWidth: 1.5;
-							rotateByDegrees: 45;
-		               yourself.
-	mslocation := RSLocation new.
-	mslocation offset: -8@0.
-	mslocation stick: multipleSquare on: self roassalShape.
+		                color: Color black;
+		                height: 11;
+		                model: self;
+		                yourself.
+	self stickShape: label_second offset: -6 @ -30.
+	label := self newTransactionLabelSized: nil offset: -8 @ 0.
+	square := self newTransactionDiamondSized: 28 borderColor: Color black offset: -8 @ 0.
+	multipleSquare := self newTransactionCircleSized: 40 color: Color gray offset: -8 @ 0.
 	self canvas
 		add: multipleSquare;
 		add: square;

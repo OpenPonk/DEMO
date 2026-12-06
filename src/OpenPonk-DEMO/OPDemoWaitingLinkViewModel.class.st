@@ -14,12 +14,6 @@ Class {
 OPDemoWaitingLinkViewModel class >> modelClass [ ^ OPDemoWaitingLink
 ]
 
-{ #category : 'construction' }
-OPDemoWaitingLinkViewModel >> attachModelFrom: sourceViewModel to: targetViewModel [
-	self model source: sourceViewModel model.
-	self model target: targetViewModel model.
-]
-
 { #category : 'accessing' }
 OPDemoWaitingLinkViewModel >> icon [ ^ OPDemoEditorIcons waitingLink16Icon
 ]

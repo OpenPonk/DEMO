@@ -14,12 +14,6 @@ Class {
 OPDemoSourceInitiatorLinkViewModel class >> modelClass [ ^ OPDemoSourceInitiatorLink
 ]
 
-{ #category : 'construction' }
-OPDemoSourceInitiatorLinkViewModel >> attachModelFrom: sourceViewModel to: targetViewModel [
-	self model source: sourceViewModel model.
-	self model target: targetViewModel model.
-]
-
 { #category : 'accessing' }
 OPDemoSourceInitiatorLinkViewModel >> icon [ ^ OPDemoEditorIcons initiatorLink16Icon
 ]

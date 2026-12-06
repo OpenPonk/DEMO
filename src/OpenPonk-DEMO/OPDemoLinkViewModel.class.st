@@ -19,3 +19,10 @@ OPDemoLinkViewModel class >> isAbstract [
 { #category : 'accessing' }
 OPDemoLinkViewModel class >> modelClass [ ^ OPDemoLink
 ]
+
+{ #category : 'construction' }
+OPDemoLinkViewModel >> attachModelFrom: sourceViewModel to: targetViewModel [
+
+	self model source: sourceViewModel model.
+	self model target: targetViewModel model
+]
