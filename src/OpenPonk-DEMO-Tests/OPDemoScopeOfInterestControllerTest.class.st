@@ -28,10 +28,12 @@ OPDemoScopeOfInterestControllerTest >> modelClass [
 { #category : 'tests' }
 OPDemoScopeOfInterestControllerTest >> testCreateUsingAddAsTarget [
 
+	| theme |
 	super testCreateUsingAddAsTarget.
+	theme := controller diagramElement diagramTheme.
 	self assert: controller roassalShape class identicalTo: RSBox.
 	self assert: controller roassalShape color equals: Color transparent.
-	self assert: controller roassalShape border color equals: Color gray.
+	self assert: controller roassalShape border color equals: theme mutedInkColor.
 	self assert: controller roassalShape extent x equals: scopeOfInterestWidth + scopeOfInterestBorderSize.
 	self assert: controller roassalShape extent y equals: scopeOfInterestHeight + scopeOfInterestBorderSize
 ]

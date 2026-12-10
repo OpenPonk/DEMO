@@ -45,10 +45,9 @@ OPDemoScopeOfInterestShape >> renderBasicShape [
 		  width: 800;
 		  height: 600;
 		  borderWidth: 6;
-		  borderColor: Color gray;
+		  borderColor: self shapeBorderColor;
 		  color: Color transparent;
 		  yourself
-
 ]
 
 { #category : 'rendering' }
@@ -57,6 +56,12 @@ OPDemoScopeOfInterestShape >> renderShapeDetails [
 	label := RSComposite new.
 	self updateLabel.
 	self canvas add: label
+]
+
+{ #category : 'rendering' }
+OPDemoScopeOfInterestShape >> shapeBorderColor [
+
+	^ self diagramTheme mutedInkColor
 ]
 
 { #category : 'interactions' }
@@ -83,4 +88,11 @@ OPDemoScopeOfInterestShape >> updateLabel [
 OPDemoScopeOfInterestShape >> updateRenderFromModel [
 	self updateLabel.
 	roassalShape signalUpdate
+]
+
+{ #category : 'rendering' }
+OPDemoScopeOfInterestShape >> updateShapeColorsFromTheme [
+
+	super updateShapeColorsFromTheme.
+	label children do: [ :eachLabel | eachLabel color: self diagramTheme textColor ]
 ]

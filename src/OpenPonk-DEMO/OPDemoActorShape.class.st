@@ -66,8 +66,8 @@ OPDemoActorShape >> renderBasicShape [
 		  width: 100;
 		  height: 100;
 		  borderWidth: 2;
-		  borderColor: Color black;
-		  color: Color white;
+		  borderColor: self shapeBorderColor;
+		  color: self shapeFillColor;
 		  yourself
 ]
 
@@ -80,6 +80,12 @@ OPDemoActorShape >> renderShapeDetails [
 	self canvas
 		add: label;
 		add: label_second
+]
+
+{ #category : 'rendering' }
+OPDemoActorShape >> shapeFillColor [
+
+	^ self diagramTheme surfaceColor
 ]
 
 { #category : 'interactions' }
@@ -109,4 +115,13 @@ OPDemoActorShape >> updateLabels [
 OPDemoActorShape >> updateRenderFromModel [
 	self updateLabels.
 	roassalShape signalUpdate
+]
+
+{ #category : 'rendering' }
+OPDemoActorShape >> updateShapeColorsFromTheme [
+
+	super updateShapeColorsFromTheme.
+	self roassalShape color: self shapeFillColor.
+	label children do: [ :eachLabel | eachLabel color: self diagramTheme textColor ].
+	label_second children do: [ :eachLabel | eachLabel color: self diagramTheme textColor ]
 ]

@@ -44,9 +44,9 @@ OPDemoFactsShape >> renderBasicShape [
 
 	^ RSCircle new
 		  size: 40;
-		  color: Color gray;
+		  color: self shapeFillColor;
 		  border: (RSBorder new
-				   color: Color black;
+				   color: self shapeBorderColor;
 				   width: 1.5;
 				   yourself);
 		  yourself
@@ -57,19 +57,25 @@ OPDemoFactsShape >> renderShapeDetails [
 
 	super renderShapeDetails.
 	label_second := RSLabel new
-		                color: Color black;
+		                color: self diagramTheme textColor;
 		                height: 11;
 		                model: self;
 		                yourself.
 	self stickShape: label_second offset: -6 @ -30.
 	label := self newTransactionLabelSized: nil offset: -8 @ 0.
-	square := self newTransactionDiamondSized: 28 borderColor: Color black offset: -8 @ 0.
-	multipleSquare := self newTransactionCircleSized: 40 color: Color gray offset: -8 @ 0.
+	square := self newTransactionDiamondSized: 28 borderColor: self shapeBorderColor offset: -8 @ 0.
+	multipleSquare := self newTransactionCircleSized: 40 color: self shapeFillColor offset: -8 @ 0.
 	self canvas
 		add: multipleSquare;
 		add: square;
 		add: label;
 		add: label_second
+]
+
+{ #category : 'rendering' }
+OPDemoFactsShape >> shapeFillColor [
+
+	^ self diagramTheme secondarySurfaceColor
 ]
 
 { #category : 'rendering' }
@@ -79,4 +85,17 @@ OPDemoFactsShape >> updateRenderFromModel [
 	label_second text: self modelElement labelFacts.
 	super updateRenderFromModel.
 	roassalShape signalUpdate
+]
+
+{ #category : 'rendering' }
+OPDemoFactsShape >> updateShapeColorsFromTheme [
+
+	super updateShapeColorsFromTheme.
+	self roassalShape color: self shapeFillColor.
+	multipleSquare
+		color: self shapeFillColor;
+		borderColor: self shapeBorderColor.
+	square borderColor: self shapeBorderColor.
+	label color: self diagramTheme textColor.
+	label_second color: self diagramTheme textColor
 ]

@@ -13,11 +13,11 @@ Class {
 { #category : 'rendering' }
 OPDemoStandardCompositeTransactionShape >> shapeFillColor [
 
-	^ Color gray
+	^ self diagramTheme secondarySurfaceColor
 ]
 
 { #category : 'rendering' }
 OPDemoStandardCompositeTransactionShape >> squareBorderColor [
 
-	^ Color black
+	^ self diagramTheme inkColor
 ]

@@ -12,7 +12,7 @@ Class {
 { #category : 'accessing - icons' }
 OPDemoEditorIcons class >> accessLink16Icon [
 
-	^ Form fromBinaryStream: self accessLink16IconContents base64Decoded asByteArray readStream
+	^ self iconAt: #accessLink16Icon fromContents: self accessLink16IconContents
 ]
 
 { #category : 'private - contents' }
@@ -25,7 +25,7 @@ OPDemoEditorIcons class >> accessLink16IconContents [
 { #category : 'accessing - icons' }
 OPDemoEditorIcons class >> actor16Icon [
 
-	^ Form fromBinaryStream: self actor16IconContents base64Decoded asByteArray readStream
+	^ self iconAt: #actor16Icon fromContents: self actor16IconContents
 ]
 
 { #category : 'private - contents' }
@@ -38,7 +38,7 @@ OPDemoEditorIcons class >> actor16IconContents [
 { #category : 'accessing - icons' }
 OPDemoEditorIcons class >> compositeActor16Icon [
 
-	^ Form fromBinaryStream: self compositeActor16IconContents base64Decoded asByteArray readStream
+	^ self darkColoredIconAt: #compositeActor16Icon fromContents: self compositeActor16IconContents
 ]
 
 { #category : 'private - contents' }
@@ -51,7 +51,7 @@ OPDemoEditorIcons class >> compositeActor16IconContents [
 { #category : 'accessing - icons' }
 OPDemoEditorIcons class >> compositeTransaction16Icon [
 
-	^ Form fromBinaryStream: self compositeTransaction16IconContents base64Decoded asByteArray readStream
+	^ self darkColoredIconAt: #compositeTransaction16Icon fromContents: self compositeTransaction16IconContents
 ]
 
 { #category : 'private - contents' }
@@ -64,7 +64,7 @@ OPDemoEditorIcons class >> compositeTransaction16IconContents [
 { #category : 'accessing - icons' }
 OPDemoEditorIcons class >> demo16Icon [
 
-	^ Form fromBinaryStream: self demo16IconContents base64Decoded asByteArray readStream
+	^ self darkColoredIconAt: #demo16Icon fromContents: self demo16IconContents
 ]
 
 { #category : 'private - contents' }
@@ -76,7 +76,7 @@ OPDemoEditorIcons class >> demo16IconContents [
 { #category : 'accessing - icons' }
 OPDemoEditorIcons class >> facts16Icon [
 
-	^ Form fromBinaryStream: self facts16IconContents base64Decoded asByteArray readStream
+	^ self darkColoredIconAt: #facts16Icon fromContents: self facts16IconContents
 ]
 
 { #category : 'private - contents' }
@@ -89,7 +89,7 @@ OPDemoEditorIcons class >> facts16IconContents [
 { #category : 'accessing - icons' }
 OPDemoEditorIcons class >> initiatorLink16Icon [
 
-	^ Form fromBinaryStream: self initiatorLink16IconContents base64Decoded asByteArray readStream
+	^ self iconAt: #initiatorLink16Icon fromContents: self initiatorLink16IconContents
 ]
 
 { #category : 'private - contents' }
@@ -102,7 +102,7 @@ OPDemoEditorIcons class >> initiatorLink16IconContents [
 { #category : 'accessing - icons' }
 OPDemoEditorIcons class >> initiatorLinkTarget16Icon [
 
-	^ Form fromBinaryStream: self initiatorLinkTarget16IconContents base64Decoded asByteArray readStream
+	^ self iconAt: #initiatorLinkTarget16Icon fromContents: self initiatorLinkTarget16IconContents
 ]
 
 { #category : 'private - contents' }
@@ -115,7 +115,7 @@ OPDemoEditorIcons class >> initiatorLinkTarget16IconContents [
 { #category : 'accessing - icons' }
 OPDemoEditorIcons class >> multipleCompositeTransaction16Icon [
 
-	^ Form fromBinaryStream: self multipleCompositeTransaction16IconContents base64Decoded asByteArray readStream
+	^ self darkColoredIconAt: #multipleCompositeTransaction16Icon fromContents: self multipleCompositeTransaction16IconContents
 ]
 
 { #category : 'private - contents' }
@@ -128,7 +128,7 @@ OPDemoEditorIcons class >> multipleCompositeTransaction16IconContents [
 { #category : 'accessing - icons' }
 OPDemoEditorIcons class >> multipleTransaction16Icon [
 
-	^ Form fromBinaryStream: self multipleTransaction16IconContents base64Decoded asByteArray readStream
+	^ self iconAt: #multipleTransaction16Icon fromContents: self multipleTransaction16IconContents
 ]
 
 { #category : 'private - contents' }
@@ -141,7 +141,7 @@ OPDemoEditorIcons class >> multipleTransaction16IconContents [
 { #category : 'accessing - icons' }
 OPDemoEditorIcons class >> scopeOfInterest16Icon [
 
-	^ Form fromBinaryStream: self scopeOfInterest16IconContents base64Decoded asByteArray readStream
+	^ self darkColoredIconAt: #scopeOfInterest16Icon fromContents: self scopeOfInterest16IconContents
 ]
 
 { #category : 'private - contents' }
@@ -154,7 +154,7 @@ OPDemoEditorIcons class >> scopeOfInterest16IconContents [
 { #category : 'accessing - icons' }
 OPDemoEditorIcons class >> transaction16Icon [
 
-	^ Form fromBinaryStream: self transaction16IconContents base64Decoded asByteArray readStream
+	^ self iconAt: #transaction16Icon fromContents: self transaction16IconContents
 ]
 
 { #category : 'private - contents' }
@@ -167,7 +167,7 @@ OPDemoEditorIcons class >> transaction16IconContents [
 { #category : 'accessing - icons' }
 OPDemoEditorIcons class >> waitingLink16Icon [
 
-	^ Form fromBinaryStream: self waitingLink16IconContents base64Decoded asByteArray readStream
+	^ self iconAt: #waitingLink16Icon fromContents: self waitingLink16IconContents
 ]
 
 { #category : 'private - contents' }

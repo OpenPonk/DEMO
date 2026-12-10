@@ -28,14 +28,16 @@ OPDemoFactsControllerTest >> modelClass [
 { #category : 'tests' }
 OPDemoFactsControllerTest >> testCreateUsingAddAsTarget [
 
+	| theme |
 	super testCreateUsingAddAsTarget.
+	theme := controller diagramElement diagramTheme.
 	self assert: controller roassalShape class identicalTo: RSCircle.
-	self assert: controller roassalShape color equals: Color gray.
-	self assert: controller roassalShape border color equals: Color black.
+	self assert: controller roassalShape color equals: theme secondarySurfaceColor.
+	self assert: controller roassalShape border color equals: theme inkColor.
 	self assert: controller roassalShape extent x equals: factsHeightWidth + transactionBorderSize.
 	self assert: controller roassalShape extent y equals: factsHeightWidth + transactionBorderSize.
 	self assert: controller diagramElement attachedSquare color equals: Color transparent.
-	self assert: controller diagramElement attachedSquare border color equals: Color black.
-	self assert: controller diagramElement attachedCircle color equals: Color gray.
-	self assert: controller diagramElement attachedCircle border color equals: Color black
+	self assert: controller diagramElement attachedSquare border color equals: theme inkColor.
+	self assert: controller diagramElement attachedCircle color equals: theme secondarySurfaceColor.
+	self assert: controller diagramElement attachedCircle border color equals: theme inkColor
 ]

@@ -29,10 +29,12 @@ OPDemoInternalActorControllerTest >> modelClass [
 { #category : 'tests' }
 OPDemoInternalActorControllerTest >> testCreateUsingAddAsTarget [
 
+	| theme |
 	super testCreateUsingAddAsTarget.
+	theme := controller diagramElement diagramTheme.
 	self assert: controller roassalShape class identicalTo: RSBox.
-	self assert: controller roassalShape color equals: Color white.
-	self assert: controller roassalShape border color equals: Color black.
+	self assert: controller roassalShape color equals: theme surfaceColor.
+	self assert: controller roassalShape border color equals: theme inkColor.
 	self assert: controller roassalShape extent x equals: actorWidthHeight + actorBorderSize.
 	self assert: controller roassalShape extent y equals: actorWidthHeight + actorBorderSize
 ]

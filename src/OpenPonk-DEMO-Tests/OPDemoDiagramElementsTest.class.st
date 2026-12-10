@@ -75,24 +75,25 @@ OPDemoDiagramElementsTest >> testLinkShapeRendersBezierForSelfLoopAndPolylineOth
 { #category : 'tests' }
 OPDemoDiagramElementsTest >> testTransactionShapeUpdatesBorderColorFromTypeColor [
 
-	| canvas transaction shape |
+	| canvas transaction shape theme |
 	canvas := RSCanvas new.
 	transaction := OPDemoStandardInternalTransaction named: 'T1'.
 	shape := OPDemoStandardInternalTransactionShape new modelElement: transaction.
+	theme := shape diagramTheme.
 	shape renderIn: canvas.
-	self assert: shape attachedSquare borderColor equals: Color red.
+	self assert: shape attachedSquare borderColor equals: (theme adaptStrokeColor: Color red).
 
 	transaction type: 'Informational'.
 	shape updateRenderFromModel.
-	self assert: shape attachedSquare borderColor equals: Color green.
+	self assert: shape attachedSquare borderColor equals: (theme adaptStrokeColor: Color green).
 
 	transaction type: 'Documental'.
 	shape updateRenderFromModel.
-	self assert: shape attachedSquare borderColor equals: Color blue.
+	self assert: shape attachedSquare borderColor equals: (theme adaptStrokeColor: Color blue).
 
 	transaction type: 'Material'.
 	shape updateRenderFromModel.
-	self assert: shape attachedSquare borderColor equals: Color black
+	self assert: shape attachedSquare borderColor equals: theme inkColor
 ]
 
 { #category : 'tests' }

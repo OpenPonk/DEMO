@@ -11,8 +11,7 @@ Class {
 }
 
 { #category : 'rendering' }
-OPDemoCompositeActorShape >> renderBasicShape [
+OPDemoCompositeActorShape >> shapeFillColor [
 
-	^ super renderBasicShape color: Color gray;
-	yourself
+	^ self diagramTheme secondarySurfaceColor
 ]

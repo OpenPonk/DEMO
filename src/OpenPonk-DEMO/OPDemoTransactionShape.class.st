@@ -44,7 +44,7 @@ OPDemoTransactionShape >> renderBasicShape [
 		  size: 70;
 		  color: self shapeFillColor;
 		  border: (RSBorder new
-				   color: Color black;
+				   color: self shapeBorderColor;
 				   width: 1.5;
 				   yourself);
 		  yourself
@@ -62,23 +62,40 @@ OPDemoTransactionShape >> renderShapeDetails [
 { #category : 'rendering' }
 OPDemoTransactionShape >> shapeFillColor [
 
-	^ Color white
+	^ self diagramTheme surfaceColor
 ]
 
 { #category : 'rendering' }
 OPDemoTransactionShape >> squareBorderColor [
 
-	^ Color red
+	^ self diagramTheme adaptStrokeColor: Color red
+]
+
+{ #category : 'rendering' }
+OPDemoTransactionShape >> transactionTypeBorderColor [
+
+	| transactionType |
+	transactionType := self modelElement type.
+	transactionType = 'Ontological' ifTrue: [ ^ self diagramTheme adaptStrokeColor: Color red ].
+	transactionType = 'Informational' ifTrue: [ ^ self diagramTheme adaptStrokeColor: Color green ].
+	transactionType = 'Documental' ifTrue: [ ^ self diagramTheme adaptStrokeColor: Color blue ].
+	^ self diagramTheme inkColor
 ]
 
 { #category : 'rendering' }
 OPDemoTransactionShape >> updateRenderFromModel [
 
 	label text: self modelElement name.
-	square borderColor: self modelElement typeColor .
-	"square borderColor: (self modelElement isFinal
-			 ifTrue: [ Color black ]
-			 ifFalse: [ Color transparent ])."
+	square borderColor: self transactionTypeBorderColor.
 	super updateRenderFromModel.
 	roassalShape signalUpdate
+]
+
+{ #category : 'rendering' }
+OPDemoTransactionShape >> updateShapeColorsFromTheme [
+
+	super updateShapeColorsFromTheme.
+	self roassalShape color: self shapeFillColor.
+	label color: self diagramTheme textColor.
+	square borderColor: self transactionTypeBorderColor
 ]

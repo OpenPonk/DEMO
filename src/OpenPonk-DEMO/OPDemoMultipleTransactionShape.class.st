@@ -39,3 +39,12 @@ OPDemoMultipleTransactionShape >> detailsOffset [
 
 	^ -10 @ 0
 ]
+
+{ #category : 'rendering' }
+OPDemoMultipleTransactionShape >> updateShapeColorsFromTheme [
+
+	super updateShapeColorsFromTheme.
+	multipleSquare
+		color: self shapeFillColor;
+		borderColor: self shapeBorderColor
+]

@@ -27,7 +27,7 @@ OPDemoElementShape >> newTransactionCircleSized: aSize color: aColor offset: aPo
 		             size: aSize;
 		             color: aColor;
 		             model: self;
-		             borderColor: Color black;
+		             borderColor: self shapeBorderColor;
 		             borderWidth: 1.5;
 		             rotateByDegrees: 45;
 		             yourself.
@@ -56,7 +56,7 @@ OPDemoElementShape >> newTransactionLabelSized: aFontSizeOrNil offset: aPoint [
 
 	| newLabel |
 	newLabel := RSLabel new
-		            color: Color black;
+		            color: self diagramTheme textColor;
 		            bold;
 		            height: 11;
 		            model: self;
@@ -73,11 +73,32 @@ OPDemoElementShape >> selectableInteraction [
 ]
 
 { #category : 'rendering' }
+OPDemoElementShape >> shapeBorderColor [
+
+	^ self diagramTheme inkColor
+]
+
+{ #category : 'rendering' }
 OPDemoElementShape >> stickShape: aShape offset: aPoint [
 
 	RSLocation new
 		offset: aPoint;
 		stick: aShape on: self roassalShape
+]
+
+{ #category : 'rendering' }
+OPDemoElementShape >> updateBorderColorFromTheme [
+
+	| borderColor |
+	borderColor := self shapeBorderColor.
+	self roassalShape propertyAt: OPRSSelectable ifPresent: [ :selectable |
+			| key |
+			key := selectable copyKey , 'border'.
+			self roassalShape properties at: key ifPresent: [ :savedBorders |
+					savedBorders do: [ :eachBorder | eachBorder color: borderColor ].
+					self roassalShape borderColor: self diagramTheme selectionColor.
+					^ self ] ].
+	self roassalShape borderColor: borderColor
 ]
 
 { #category : 'rendering' }
@@ -89,17 +110,32 @@ OPDemoElementShape >> updateMultilineLabel: aComposite withText: anObject fontSi
 	textLines := rawString lines.
 	textLines ifEmpty: [ textLines := #( '' ) ].
 	aComposite addAll: (textLines collect: [ :eachLine |
-				 | lbl |
-				 lbl := RSLabel new
-					        text: eachLine;
-					        color: Color black;
-					        fontSize: anInteger;
-					        yourself.
-				 aBoolean ifTrue: [ lbl bold ].
-				 lbl ]).
+				 | lineLabel |
+				 lineLabel := RSLabel new
+					              text: eachLine;
+					              color: self diagramTheme textColor;
+					              fontSize: anInteger;
+					              yourself.
+				 aBoolean ifTrue: [ lineLabel bold ].
+				 lineLabel ]).
 	RSVerticalLineLayout new
 		alignCenter;
 		verticalGap: 2;
 		on: aComposite children.
 	aComposite adjustToChildren
+]
+
+{ #category : 'rendering' }
+OPDemoElementShape >> updateRenderFromTheme [
+
+	self isRendered ifFalse: [ ^ self ].
+	self updateShapeColorsFromTheme.
+	super updateRenderFromTheme.
+	self roassalShape signalUpdate
+]
+
+{ #category : 'rendering' }
+OPDemoElementShape >> updateShapeColorsFromTheme [
+
+	self updateBorderColorFromTheme
 ]
