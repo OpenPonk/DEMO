@@ -23,6 +23,25 @@ OPDemoEditorIconsTest >> alphaValuesOf: aForm [
 ]
 
 { #category : 'helpers' }
+OPDemoEditorIconsTest >> assertHiDpiFormSetFor: aSelector inMapping: aFormMapping [
+
+	| form1x formSet form2x |
+	form1x := OPDemoEditorIcons perform: aSelector.
+	formSet := OPDemoEditorIcons formSetAt: aSelector ifAbsent: [ nil ].
+	self assert: formSet isNotNil description: 'Expected cached FormSet'.
+	self assert: form1x extent equals: 16 @ 16.
+	self assert: formSet extent equals: 16 @ 16.
+	self assertCollection: (formSet forms collect: #extent) hasSameElements: {
+			(16 @ 16).
+			(32 @ 32) }.
+	form2x := formSet forms detect: [ :each | each extent = (32 @ 32) ].
+	self assert: (aFormMapping at: form1x ifAbsent: [ nil ]) identicalTo: form2x.
+	^ {
+		  form1x.
+		  form2x }
+]
+
+{ #category : 'helpers' }
 OPDemoEditorIconsTest >> averageOpaqueLuminanceOf: aForm [
 
 	| form32 bits opaqueCount luminanceSum |
@@ -44,6 +63,25 @@ OPDemoEditorIconsTest >> averageOpaqueLuminanceOf: aForm [
 					luminanceSum := luminanceSum + (Color r: red g: green b: blue) luminance ] ].
 	opaqueCount = 0 ifTrue: [ ^ 0.0 ].
 	^ luminanceSum / opaqueCount
+]
+
+{ #category : 'helpers' }
+OPDemoEditorIconsTest >> hasWhiteMatteHalo: aForm [
+
+	| form32 bits |
+	form32 := aForm asFormOfDepth: 32.
+	form32 unhibernate.
+	bits := form32 bits.
+	1 to: bits size do: [ :index |
+			| pixel alpha red green blue |
+			pixel := bits at: index.
+			alpha := pixel bitShift: -24.
+			(alpha between: 16 and: 200) ifTrue: [
+					red := ((pixel bitShift: -16) bitAnd: 255) / 255.0.
+					green := ((pixel bitShift: -8) bitAnd: 255) / 255.0.
+					blue := (pixel bitAnd: 255) / 255.0.
+					(red > 0.95 and: [ green > 0.95 and: [ blue > 0.95 ] ]) ifTrue: [ ^ true ] ] ].
+	^ false
 ]
 
 { #category : 'running' }
@@ -98,6 +136,52 @@ OPDemoEditorIconsTest >> testAllIconsCachePerThemeAndAdaptInDarkThemes [
 										 stream nextPutAll: selector asString.
 										 stream nextPutAll: ' must achieve luminance above '.
 										 stream print: minLuminance ]) ] ] ]
+]
+
+{ #category : 'tests' }
+OPDemoEditorIconsTest >> testAllIconsHaveNormalizedHiDpiFormSetsAndScalingCanvasMappings [
+
+	| iconSelectors monochromeSelectors formMapping sentinelKey sentinelValue registeredLightForms |
+	iconSelectors := OPDemoEditorIcons iconSelectors.
+	monochromeSelectors := #( #accessLink16Icon #actor16Icon #initiatorLink16Icon #initiatorLinkTarget16Icon
+	                          #waitingLink16Icon ).
+	formMapping := ScalingCanvas classPool at: #FormMapping.
+	sentinelKey := Form extent: 1 @ 1 depth: 32.
+	sentinelValue := Form extent: 2 @ 2 depth: 32.
+	registeredLightForms := #(  ).
+	formMapping at: sentinelKey put: sentinelValue.
+	[
+		OPIconThemeAdapter useUITheme: PharoLightTheme new during: [
+				OPDemoEditorIcons resetIcons.
+				registeredLightForms := iconSelectors collect: [ :selector |
+						                        | forms |
+						                        forms := self assertHiDpiFormSetFor: selector inMapping: formMapping.
+						                        self
+							                        deny: (self hasWhiteMatteHalo: forms first)
+							                        description: 'Light 1x form must not have white-matte halo'.
+						                        self
+							                        deny: (self hasWhiteMatteHalo: forms second)
+							                        description: 'Light 2x form must not have white-matte halo'.
+						                        forms first ] ].
+
+		OPDemoEditorIcons resetIcons.
+		registeredLightForms do: [ :form1x |
+			self deny: (formMapping includesKey: form1x) description: 'resetIcons must deregister ScalingCanvas mapping' ].
+		self assert: (formMapping at: sentinelKey ifAbsent: [ nil ]) identicalTo: sentinelValue.
+
+		{
+			PharoDarkTheme new.
+			DarkBlueTheme new } do: [ :darkTheme |
+				OPIconThemeAdapter useUITheme: darkTheme during: [
+						iconSelectors do: [ :selector |
+								| forms minLuminance |
+								forms := self assertHiDpiFormSetFor: selector inMapping: formMapping.
+								minLuminance := (monochromeSelectors includes: selector)
+									                ifTrue: [ 0.65 ]
+									                ifFalse: [ 0.55 ].
+								self assert: (self averageOpaqueLuminanceOf: forms first) > minLuminance description: 'Dark 1x luminance too low'.
+								self assert: (self averageOpaqueLuminanceOf: forms second) > minLuminance description: 'Dark 2x luminance too low' ] ] ] ]
+		ensure: [ formMapping removeKey: sentinelKey ifAbsent: [ ] ]
 ]
 
 { #category : 'tests' }
