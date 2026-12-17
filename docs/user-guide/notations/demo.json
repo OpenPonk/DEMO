@@ -1,0 +1,9 @@
+{
+    "id":  "demo",
+    "title":  "DEMO Diagram",
+    "file":  "notations/demo.md",
+    "pluginClass":  "OPDemoPlugin",
+    "parent":  "notations",
+    "order":  60,
+    "description":  "Organization Construction Diagrams with actors, transactions, facts banks, links, and scope of interest."
+}
