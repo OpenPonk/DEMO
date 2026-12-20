@@ -28,10 +28,12 @@ OPDemoScopeOfInterestViewModel >> childrenModels [
 
 { #category : 'accessing' }
 OPDemoScopeOfInterestViewModel >> dependentElements [
-	"|onlyNodes|
-	onlyNodes := (self model elements select: [ :each | each isNode ]).
-	onlyNodes do: [ :each | UIManager default inform: each asString ]."
-	^ (self model incoming , self model outgoing , self model elements ) asSet
+
+	^ self model incoming asOrderedCollection
+		  addAll: self model outgoing;
+		  addAll: self model elements;
+		  removeDuplicates;
+		  yourself
 ]
 
 { #category : 'accessing' }

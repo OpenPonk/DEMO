@@ -33,7 +33,11 @@ OPDemoActorViewModel >> childrenModels [ ^ super childrenModels , self model tra
 { #category : 'accessing' }
 OPDemoActorViewModel >> dependentElements [
 
-	^ (self model incoming , self model outgoing , self model elements) asSet
+	^ self model incoming asOrderedCollection
+		  addAll: self model outgoing;
+		  addAll: self model elements;
+		  removeDuplicates;
+		  yourself
 ]
 
 { #category : 'testing' }

@@ -90,6 +90,61 @@ OPDemoViewModelTest >> testChildrenModels [
 ]
 
 { #category : 'tests' }
+OPDemoViewModelTest >> testDependentElementsAndAllEdgesAreOrderedAndDeduplicated [
+
+	| demoModel scope actorA actorB transaction1 transaction2 link1 link2 link3 selfLink actorViewModel scopeViewModel transactionViewModel |
+	demoModel := OPDemo named: 'Demo'.
+	scope := OPDemoScopeOfInterest named: 'Scope'.
+	actorA := OPDemoInternalActor named: 'A1'.
+	actorB := OPDemoInternalActor named: 'A2'.
+	transaction1 := OPDemoStandardInternalTransaction named: 'T1'.
+	transaction2 := OPDemoStandardInternalTransaction named: 'T2'.
+	demoModel
+		add: scope;
+		add: actorB.
+	scope add: actorA.
+	actorA
+		add: transaction1;
+		add: transaction2.
+
+	link1 := OPDemoAccessLink from: actorB to: actorA.
+	link2 := OPDemoAccessLink from: actorA to: actorB.
+	link3 := OPDemoAccessLink from: actorB to: scope.
+	selfLink := OPDemoAccessLink from: actorA to: actorA.
+	demoModel
+		add: link1;
+		add: link2;
+		add: link3;
+		add: selfLink.
+
+	self assert: demoModel allEdges isSequenceable description: 'DEMO allEdges must be sequenceable'.
+	self assert: demoModel allEdges asArray equals: {
+			link1.
+			link2.
+			link3.
+			selfLink }.
+
+	actorViewModel := OPDemoInternalActorViewModel new model: actorA.
+	self assert: actorViewModel dependentElements isSequenceable description: 'Actor dependentElements must be sequenceable'.
+	self assert: actorViewModel dependentElements asArray equals: {
+			link1.
+			selfLink.
+			link2.
+			transaction1.
+			transaction2 }.
+
+	scopeViewModel := OPDemoScopeOfInterestViewModel new model: scope.
+	self assert: scopeViewModel dependentElements isSequenceable description: 'Scope dependentElements must be sequenceable'.
+	self assert: scopeViewModel dependentElements asArray equals: {
+			link3.
+			actorA }.
+
+	transactionViewModel := OPDemoStandardInternalTransactionViewModel new model: transaction1.
+	self assert: transactionViewModel dependentElements isSequenceable description: 'Element dependentElements must be sequenceable'.
+	self assertEmpty: transactionViewModel dependentElements
+]
+
+{ #category : 'tests' }
 OPDemoViewModelTest >> testScopeOfInterestChildrenModelsDoesNotDuplicateConnectedEdges [
 
 	| demoModel scope actor externalActor link scopeViewModel children |

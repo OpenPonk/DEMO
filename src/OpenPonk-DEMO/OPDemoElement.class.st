@@ -11,8 +11,13 @@ Class {
 
 { #category : 'accessing' }
 OPDemoElement >> allEdges [
-	^ (elements select: [ :each | each isEdge ]) asSet , (self nodes flatCollect: [ :each | each allEdges ]) asArray
-	"^ elements flatCollect: [ :each | each allEdges ]"
+
+	| collectedEdges |
+	collectedEdges := (elements select: [ :each | each isEdge ]) asOrderedCollection.
+	self nodes do: [ :eachNode | collectedEdges addAll: eachNode allEdges ].
+	^ collectedEdges
+		  removeDuplicates;
+		  asArray
 ]
 
 { #category : 'accessing' }

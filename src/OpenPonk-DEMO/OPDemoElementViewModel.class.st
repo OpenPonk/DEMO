@@ -34,7 +34,10 @@ OPDemoElementViewModel >> childrenModels [ ^ self model incoming asArray , self 
 { #category : 'accessing' }
 OPDemoElementViewModel >> dependentElements [
 
-	^ (self model incoming , self model outgoing) asSet
+	^ self model incoming asOrderedCollection
+		  addAll: self model outgoing;
+		  removeDuplicates;
+		  yourself
 ]
 
 { #category : 'testing' }
