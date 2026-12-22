@@ -89,16 +89,7 @@ OPDemoElementShape >> stickShape: aShape offset: aPoint [
 { #category : 'rendering' }
 OPDemoElementShape >> updateBorderColorFromTheme [
 
-	| borderColor |
-	borderColor := self shapeBorderColor.
-	self roassalShape propertyAt: OPRSSelectable ifPresent: [ :selectable |
-			| key |
-			key := selectable copyKey , 'border'.
-			self roassalShape properties at: key ifPresent: [ :savedBorders |
-					savedBorders do: [ :eachBorder | eachBorder color: borderColor ].
-					self roassalShape borderColor: self diagramTheme selectionColor.
-					^ self ] ].
-	self roassalShape borderColor: borderColor
+	self roassalShape borderColor: self shapeBorderColor
 ]
 
 { #category : 'rendering' }
@@ -126,12 +117,10 @@ OPDemoElementShape >> updateMultilineLabel: aComposite withText: anObject fontSi
 ]
 
 { #category : 'rendering' }
-OPDemoElementShape >> updateRenderFromTheme [
+OPDemoElementShape >> updateOwnRenderFromTheme [
 
-	self isRendered ifFalse: [ ^ self ].
 	self updateShapeColorsFromTheme.
-	super updateRenderFromTheme.
-	self roassalShape signalUpdate
+	super updateOwnRenderFromTheme
 ]
 
 { #category : 'rendering' }
