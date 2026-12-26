@@ -73,10 +73,13 @@ OPDemoActorShape >> renderBasicShape [
 
 { #category : 'rendering' }
 OPDemoActorShape >> renderShapeDetails [
+
 	super renderShapeDetails.
 	label := RSComposite new.
 	label_second := RSComposite new.
 	self updateLabels.
+	self labelIdLocation stick: label on: self roassalShape.
+	self labelSecondLocation stick: label_second on: self roassalShape.
 	self canvas
 		add: label;
 		add: label_second
@@ -96,19 +99,20 @@ OPDemoActorShape >> shouldBeResizableByUser [
 
 { #category : 'rendering' }
 OPDemoActorShape >> updateLabels [
+
 	self
 		updateMultilineLabel: label
 		withText: self modelElement name
 		fontSize: 17
 		bold: true.
-	self labelIdLocation stick: label on: self roassalShape.
+	self labelIdLocation move: label on: self roassalShape.
 
 	self
 		updateMultilineLabel: label_second
 		withText: self modelElement labelActor
 		fontSize: 11
 		bold: false.
-	self labelSecondLocation stick: label_second on: self roassalShape
+	self labelSecondLocation move: label_second on: self roassalShape
 ]
 
 { #category : 'rendering' }

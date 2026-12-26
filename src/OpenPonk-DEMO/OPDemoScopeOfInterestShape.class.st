@@ -39,6 +39,15 @@ OPDemoScopeOfInterestShape >> isContainer [
 ]
 
 { #category : 'rendering' }
+OPDemoScopeOfInterestShape >> labelLocation [
+
+	^ RSLocation new
+		  top;
+		  center;
+		  offset: 0 @ 15
+]
+
+{ #category : 'rendering' }
 OPDemoScopeOfInterestShape >> renderBasicShape [
 
 	^ RSBox new
@@ -52,9 +61,11 @@ OPDemoScopeOfInterestShape >> renderBasicShape [
 
 { #category : 'rendering' }
 OPDemoScopeOfInterestShape >> renderShapeDetails [
+
 	super renderShapeDetails.
 	label := RSComposite new.
 	self updateLabel.
+	self labelLocation stick: label on: self roassalShape.
 	self canvas add: label
 ]
 
@@ -72,16 +83,13 @@ OPDemoScopeOfInterestShape >> shouldBeResizableByUser [
 
 { #category : 'rendering' }
 OPDemoScopeOfInterestShape >> updateLabel [
+
 	self
 		updateMultilineLabel: label
 		withText: self modelElement name
 		fontSize: 17
 		bold: true.
-	RSLocation new
-		top;
-		center;
-		offset: 0 @ 15;
-		stick: label on: self roassalShape
+	self labelLocation move: label on: self roassalShape
 ]
 
 { #category : 'rendering' }

@@ -44,6 +44,45 @@ OPDemoDiagramElementsTest >> testActorAndScopeSelectionDraggableIncludesInnerSha
 ]
 
 { #category : 'tests' }
+OPDemoDiagramElementsTest >> testActorAndScopeUpdatesDoNotLeakLocationSubscriptions [
+
+	| canvas actor scope actorShape scopeShape actorSubsBefore scopeSubsBefore labelFirstBefore labelSecondBefore scopeLabelBefore |
+	canvas := RSCanvas new.
+	actor := OPDemoInternalActor named: 'A01'.
+	scope := OPDemoScopeOfInterest named: 'Scope'.
+	actorShape := OPDemoInternalActorShape new modelElement: actor.
+	scopeShape := OPDemoScopeOfInterestShape new modelElement: scope.
+	actorShape renderIn: canvas.
+	scopeShape renderIn: canvas.
+
+	actorSubsBefore := actorShape roassalShape announcer subscriptions subscriptions size.
+	scopeSubsBefore := scopeShape roassalShape announcer subscriptions subscriptions size.
+
+	5 timesRepeat: [
+			actor
+				name: 'A02';
+				labelActor: 'Updated Actor'.
+			actorShape updateRenderFromModel.
+			actorShape adaptBoundsToInnerBounds: (0 @ 0 corner: 120 @ 100).
+			scope name: 'Updated Scope'.
+			scopeShape updateRenderFromModel.
+			scopeShape adaptBoundsToInnerBounds: (0 @ 0 corner: 300 @ 200) ].
+
+	self assert: actorShape roassalShape announcer subscriptions subscriptions size equals: actorSubsBefore.
+	self assert: scopeShape roassalShape announcer subscriptions subscriptions size equals: scopeSubsBefore.
+
+	labelFirstBefore := actorShape labelFirst position.
+	labelSecondBefore := actorShape labelSecond position.
+	actorShape roassalShape translateBy: 40 @ 25.
+	self assert: actorShape labelFirst position closeTo: labelFirstBefore + (40 @ 25).
+	self assert: actorShape labelSecond position closeTo: labelSecondBefore + (40 @ 25).
+
+	scopeLabelBefore := scopeShape labelFirst position.
+	scopeShape roassalShape translateBy: 30 @ 20.
+	self assert: scopeShape labelFirst position closeTo: scopeLabelBefore + (30 @ 20)
+]
+
+{ #category : 'tests' }
 OPDemoDiagramElementsTest >> testLinkShapeRendersBezierForSelfLoopAndPolylineOtherwise [
 
 	| canvas actorA actorB shapeA shapeB selfLoopLink normalLink |
