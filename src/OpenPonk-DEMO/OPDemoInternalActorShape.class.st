@@ -12,10 +12,11 @@ Class {
 
 { #category : 'rendering' }
 OPDemoInternalActorShape >> labelIdLocation [
-	self modelElement transactionCount = 1 ifTrue: [
-		^ RSLocation new
-			top;
-			center;
-			offset: 0 @ 12 ].
+
+	self modelElement transactionCount > 0 ifTrue: [
+			^ RSLocation new
+				  top;
+				  center;
+				  offset: 0 @ 12 ].
 	^ RSLocation new
 ]

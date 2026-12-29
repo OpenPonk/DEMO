@@ -123,6 +123,82 @@ OPDemoLayouterTest >> testApplyLayout [
 ]
 
 { #category : 'tests' }
+OPDemoLayouterTest >> testCarRentalDefaultLayoutAfterHidingCompositeActor [
+
+	| carRentalModel compositeActorA1 actorA1 layouter |
+	carRentalModel := OPDemoExamples exampleCarRental.
+	diagramController model: carRentalModel.
+	diagramController showAllElements.
+
+	compositeActorA1 := carRentalModel elements detect: [ :eachElement | eachElement name = 'CA1' ].
+	diagramController hideModelFromDiagram: compositeActorA1.
+
+	layouter := OPDemoLayouter new diagramController: diagramController.
+	layouter defaultLayout.
+
+	actorA1 := carRentalModel getScopeOfInterest first elements detect: [ :eachElement | eachElement name = 'A1' ].
+	self assert: (diagramController controllerForModel: actorA1) roassalShape position equals: -246 @ 67
+]
+
+{ #category : 'tests' }
+OPDemoLayouterTest >> testCarRentalDefaultLayoutAfterHidingScopeOfInterest [
+
+	| carRentalModel scope compositeActorA1 layouter |
+	carRentalModel := OPDemoExamples exampleCarRental.
+	diagramController model: carRentalModel.
+	diagramController showAllElements.
+
+	scope := carRentalModel getScopeOfInterest first.
+	diagramController hideModelFromDiagram: scope.
+
+	layouter := OPDemoLayouter new diagramController: diagramController.
+	layouter defaultLayout.
+
+	compositeActorA1 := carRentalModel elements detect: [ :eachElement | eachElement name = 'CA1' ].
+	self
+		assertCollection: diagramController canvas shapes
+		includesAll: { (diagramController controllerForModel: compositeActorA1) roassalShape }
+]
+
+{ #category : 'tests' }
+OPDemoLayouterTest >> testCarRentalDefaultLayoutAfterRemovingScopeOfInterest [
+
+	| carRentalModel scope compositeActorA1 layouter |
+	carRentalModel := OPDemoExamples exampleCarRental.
+	diagramController model: carRentalModel.
+	diagramController showAllElements.
+
+	scope := carRentalModel getScopeOfInterest first.
+	(diagramController controllerForModel: scope) removeControllerAndModel.
+
+	layouter := OPDemoLayouter new diagramController: diagramController.
+	layouter defaultLayout.
+
+	compositeActorA1 := carRentalModel elements detect: [ :eachElement | eachElement name = 'CA1' ].
+	self
+		assertCollection: diagramController canvas shapes
+		includesAll: { (diagramController controllerForModel: compositeActorA1) roassalShape }
+]
+
+{ #category : 'tests' }
+OPDemoLayouterTest >> testCarRentalDefaultLayoutAfterRemovingTransactionInsideActor [
+
+	| carRentalModel actorA2 transactionT7 layouter |
+	carRentalModel := OPDemoExamples exampleCarRental.
+	diagramController model: carRentalModel.
+	diagramController showAllElements.
+
+	actorA2 := carRentalModel getScopeOfInterest first elements detect: [ :eachElement | eachElement name = 'A2' ].
+	transactionT7 := actorA2 elements first.
+	(diagramController controllerForModel: transactionT7) removeControllerAndModel.
+
+	layouter := OPDemoLayouter new diagramController: diagramController.
+	layouter defaultLayout.
+
+	self assert: (diagramController controllerForModel: actorA2) roassalShape position equals: 75 @ -144
+]
+
+{ #category : 'tests' }
 OPDemoLayouterTest >> testCarRentalDefaultLayoutIsUndoable [
 
 	| layouter carRentalModel undoManager boundElements initialPositions compositeActorModel compositeActorShape |

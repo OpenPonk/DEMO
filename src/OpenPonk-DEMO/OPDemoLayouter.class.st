@@ -19,6 +19,15 @@ OPDemoLayouter >> allEdges [
 		thenCollect: #roassalShape
 ]
 
+{ #category : 'layouts' }
+OPDemoLayouter >> applyGridLayout [
+
+	self applyLayout: [ :topBoxes :topEdges |
+			RSGridLayout new
+				gapSize: 80;
+				on: topBoxes ]
+]
+
 { #category : 'userinterface' }
 OPDemoLayouter >> applyLayout: aTwoArgBlock [
 	"Lays out DEMO diagram hierarchically: inner containers bottom up, then top level shapes."
@@ -44,13 +53,9 @@ OPDemoLayouter >> applyLayout: aTwoArgBlock [
 
 { #category : 'layouts' }
 OPDemoLayouter >> defaultLayout [
-	self isCarRentalExample ifTrue: [
-		^ (OPDemoCarRentalLayouter new diagramController: diagramController) defaultLayout ].
 
-	self applyLayout: [ :topBoxes :topEdges |
-		RSGridLayout new
-			gapSize: 80;
-			on: topBoxes ]
+	self isCarRentalExample ifTrue: [ ^ (OPDemoCarRentalLayouter new diagramController: diagramController) defaultLayout ].
+	self applyGridLayout
 ]
 
 { #category : 'testing' }
